@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍🏫 Admin Dashboard</h1>
+        <button onclick="viewResults()">View All Results</button>
+        <button onclick="clearResults()" style="background:red;">Clear All Data</button>
+        <div id="resultList"></div>
+        <a href="index.html" class="admin-link">Back to Quiz</a>
+    </div>
+    <script>
+        function viewResults() {
+            let results = JSON.parse(localStorage.getItem('quizResults')) || [];
+            let listDiv = document.getElementById('resultList');
+            if(results.length === 0) {
+                listDiv.innerHTML = "<p>No students attempted yet</p>";
+                return;
+            }
+            let table = "<h3>Student Results:</h3>";
+            results.forEach((r, i) => {
+                let color = r.score >= 60? "green" : "red";
+                table += `<p><b>${i+1}. ${r.name}</b> - Score: <span style="color:${color}">${r.score}%</span></p>`;
+            });
+            listDiv.innerHTML = table;
+        }
+        function clearResults() {
+            if(confirm("Delete all results?")) {
+                localStorage.clear();
+                viewResults();
+            }
+        }
+    </script>
+</body>
+</html>

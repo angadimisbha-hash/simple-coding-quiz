@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Quiz </h1>
+
+        <div id="startScreen">
+            <label>Enter Your Name</label>
+            <input type="text" id="studentName" placeholder="Your Name">
+            <button onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div id="quizScreen" style="display:none;">
+            <p id="questionNo"></p>
+            <img id="questionImg" src="" alt="Question Image" style="display:none;">
+            <h3 id="questionText"></h3>
+            <div id="options"></div>  <!-- OPTIONS WILL LOAD HERE -->
+            <button onclick="nextQuestion()">Next</button>
+        </div>
+
+        <div id="resultScreen" style="display:none;">
+            <h2>🎉 Quiz Completed!</h2>
+            <p id="finalScore"></p>
+            <a href="admin.html" class="admin-link">Go to Admin Dashboard</a>
+            <button onclick="restartQuiz()">Retake Quiz</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
